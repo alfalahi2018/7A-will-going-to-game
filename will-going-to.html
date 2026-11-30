@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treasure Island – WILL vs GOING TO</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#48cae4,#0096c7 60%,#023e8a);background-attachment:fixed;padding:12px;color:#3d2c1e}
+#app{max-width:820px;margin:auto;background:#fdf0d5;border:6px solid #8d5524;border-radius:26px;padding:16px;box-shadow:0 12px 40px #0006;text-align:center}
+h1{margin:4px 0;font-size:clamp(24px,6vw,42px);color:#c1121f}h1 small{display:block;font-size:.42em;color:#8d5524}
+h2{font-size:clamp(16px,3.6vw,22px);margin:8px 0}
+.rule{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.rule div{flex:1;min-width:210px;border-radius:18px;padding:10px;font-weight:800;font-size:clamp(15px,3.6vw,20px);color:#fff;box-shadow:0 5px 0 #0003}
+.rule .w{background:#0077b6}.rule .g{background:#e76f51}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0;padding:14px;border-radius:20px;background:#f4d8a0;border:3px dashed #8d5524}
+.st{border:0;border-radius:20px;padding:14px 6px;color:#fff;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 6px 0 #0003;transition:.15s}
+.st:hover{transform:translateY(-4px) rotate(-1.5deg)}.st:active{transform:translateY(3px)}
+.st .big{font-size:44px;display:block}.st .s{display:block;letter-spacing:3px;margin-top:4px}
+.chest{font-size:70px;margin:6px}.chest.open{animation:bounce 1s infinite}
+@keyframes bounce{50%{transform:translateY(-10px) scale(1.1)}}
+.bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.pill{background:var(--c);color:#fff;border-radius:30px;padding:6px 14px}
+.prog{height:12px;background:#e9d8a6;border-radius:9px;margin:8px 0;overflow:hidden}.prog i{display:block;height:100%;background:var(--c);transition:.4s}
+.card{background:#fff;border:4px solid var(--c);border-radius:22px;padding:14px;margin-top:8px;animation:pop .3s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.em{font-size:clamp(60px,18vw,96px);margin:2px}
+.q{font-size:clamp(17px,4vw,23px);font-weight:700;margin:6px 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:0;border-radius:18px;padding:16px 6px;font-size:clamp(15px,3.6vw,20px);font-weight:800;background:var(--c);color:#fff;cursor:pointer;box-shadow:0 5px 0 #0003}
+.opt.good{background:#00b894}.opt.bad{background:#d63031;animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.msg{min-height:30px;font-weight:800;font-size:18px;margin-top:10px}
+.btn{border:0;border-radius:30px;padding:12px 24px;font-size:18px;font-weight:700;color:#fff;background:#8d5524;cursor:pointer;box-shadow:0 5px 0 #0003;margin:8px 4px}
+.btn.g{background:#00a884}.btn.o{background:#ff922b}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.bx{border:4px dashed var(--c);background:#fff;border-radius:20px;padding:8px;min-height:150px;transition:.2s}
+.bx.over,.bx.hot{background:#fff3bf;transform:scale(1.03)}
+.bx h3{margin:0 0 6px;background:var(--c);color:#fff;border-radius:12px;padding:6px;font-size:clamp(14px,3.4vw,18px)}
+.bx .it{background:#d5f5e3;border-radius:10px;padding:5px 8px;margin:4px 0;font-size:clamp(12px,3vw,15px);font-weight:600}
+.pile{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;background:#f4d8a0;border-radius:16px;min-height:60px}
+.chip{background:#fff;border:3px solid #8d5524;border-radius:14px;padding:8px 12px;font-weight:700;cursor:grab;font-size:clamp(13px,3.2vw,16px);box-shadow:0 3px 0 #0003;user-select:none}
+.chip.sel{outline:4px solid #fdcb6e;transform:scale(1.05)}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.mc{aspect-ratio:1;border:0;border-radius:14px;background:var(--c);color:#fff;font-size:26px;cursor:pointer;display:grid;place-items:center;padding:3px;font-weight:800;font-size:clamp(10px,2.6vw,15px);box-shadow:0 4px 0 #0003}
+.mc.up{background:#fff;color:#3d2c1e;border:3px solid var(--c)}.mc.done{background:#d5f5e3;color:#087f5b;border:3px solid #00b894}
+.mc .qm{font-size:30px}
+.big{font-size:clamp(20px,5vw,30px);font-weight:800}
+.stars{font-size:52px;letter-spacing:6px}
+footer{margin-top:14px;font-size:14px;color:#8d5524}footer b{color:#c1121f}
+.fall{position:fixed;top:-50px;font-size:30px;animation:fall 2.6s linear forwards;z-index:9;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),sh=a=>[...a].sort(()=>Math.random()-.5);
+const W='WILL 💭',G='GOING TO 👀';
+const ST=[
+{t:'Sorting Chests',i:'🧰',c:'#e76f51'},{t:'Clue Detective',i:'🔍',c:'#0077b6'},{t:'Fill the Gap',i:'✏️',c:'#00a884'},{t:'Memory Cards',i:'🃏',c:'#7b2cbf'},{t:'Pirate Speed Race',i:'🏴‍☠️',c:'#d63384'}];
+let stars=[0,0,0,0,0];
+let AC;const snd=(f,d=.15,t='sine')=>{try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
+const good=()=>{snd(660);setTimeout(()=>snd(880),110)},bad=()=>snd(200,.3,'square');
+function confetti(){for(let i=0;i<28;i++){const s=document.createElement('span');s.className='fall';s.textContent=['⭐','💎','🏴‍☠️','🪙','🎉'][i%5];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
+const foot='<footer>Created by <b>T.Badria Alfalahi</b> • Treasure Island: WILL vs GOING TO</footer>';
+const rule='<div class=rule><div class=w>WILL = I THINK 💭</div><div class=g>GOING TO = I CAN SEE 👀</div></div>';
+const star=p=>p>=.85?3:p>=.6?2:1;
+const bar=(i,r)=>`<div class=bar style="--c:${ST[i].c}"><span class=pill>${ST[i].i} ${ST[i].t}</span><span class=pill>${r}</span></div>`;
+
+function home(){
+ const n=stars.filter(x=>x).length,open=n==5;
+ app.innerHTML=`<h1>🏝️ Treasure Island<small>WILL vs GOING TO</small></h1>${rule}<h2>Pick any station. Collect stars. Open the treasure! 🗺️</h2><div class=map>${ST.map((s,i)=>`<button class=st style="background:${s.c}" onclick="play(${i})"><span class=big>${s.i}</span>${s.t}<span class=s>${'★'.repeat(stars[i])+'☆'.repeat(3-stars[i])}</span></button>`).join('')}</div><div class="chest ${open?'open':''}">${open?'🏆':'🔒'}</div><div class=big>${open?'You found the treasure! 💎 WILL & GOING TO Master!':`Stations finished: ${n} / 5`}</div>${foot}`;
+ if(open)confetti()}
+function play(i){[sortG,detG,gapG,memG,raceG][i]()}
+function end(i,p,txt){
+ stars[i]=Math.max(stars[i],star(p));snd(523);setTimeout(()=>snd(659),150);setTimeout(()=>snd(784),300);confetti();
+ app.innerHTML=`<div class=chest>🏆</div><h1>${['','Good try!','Well done!','Amazing!'][star(p)]}</h1><div class=stars>${'⭐'.repeat(star(p))}${'☆'.repeat(3-star(p))}</div><h2>${txt}</h2>${rule}<button class="btn g" onclick="play(${i})">🔄 Play again</button><button class=btn onclick="home()">🗺️ Back to map</button>${foot}`}
+
+/* MCQ engine for Detective + Gap */
+function mcq(i,items,head){
+ const c=ST[i].c,L=sh(items);let q=0,ok=0;
+ const show=()=>{const x=L[q];let done=0;
+  app.innerHTML=`${bar(i,(q+1)+' / '+L.length)}<div class=prog style="--c:${c}"><i style="width:${q/L.length*100}%"></i></div><div class=card style="--c:${c}">${x.e?`<div class=em>${x.e}</div>`:''}<div style="font-size:14px;color:#8d5524;font-weight:700">${head}</div><div class=q>${x.t}</div><div class=opts style="--c:${c}">${x.o.map((o,k)=>`<button class=opt data-k=${k}>${o}</button>`).join('')}</div><div class=msg id=m></div></div>${foot}`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=1;const k=+b.dataset.k,r=k==x.a;
+   if(r){ok++;b.classList.add('good');good()}else{b.classList.add('bad');bad();document.querySelectorAll('.opt')[x.a].classList.add('good')}
+   $('#m').textContent=(r?'✅ ':'❌ ')+x.w;setTimeout(()=>{++q<L.length?show():end(i,ok/L.length,`Score: ${ok} / ${L.length}`)},r?1600:2600)})};
+ show()}
+
+function detG(){mcq(1,[
+{e:'🌥️',t:'You SEE black clouds in the sky.',o:['It will rain.','It is going to rain.'],a:1,w:'👀 I can see → GOING TO'},
+{e:'🔮',t:'You THINK about life in the year 2100.',o:['People will live on Mars.','People are going to live on Mars.'],a:0,w:'💭 I think → WILL'},
+{e:'📚',t:'The books are falling off the table!',o:['They will fall!','They are going to fall!'],a:1,w:'👀 I can see → GOING TO'},
+{e:'🎁',t:'You THINK your mum will love her gift.',o:['I think she will love it.','I think she is going to love it.'],a:0,w:'💭 I think → WILL'},
+{e:'🚗',t:'A car is coming fast. A boy is crossing the road!',o:['The car will hit him!','The car is going to hit him!'],a:1,w:'👀 I can see → GOING TO'},
+{e:'🏆',t:'You THINK your team is the best.',o:["I think we'll win.",'I think we are going to win.'],a:0,w:'💭 I think → WILL'},
+{e:'⚽',t:'The player kicks the ball. The goalkeeper is far away!',o:['He will score!','He is going to score!'],a:1,w:'👀 I can see → GOING TO'},
+{e:'☕',t:'The cup is on the edge of the table.',o:['It will fall.','It is going to fall.'],a:1,w:'👀 I can see → GOING TO'}],'Which sentence is correct?')}
+
+function gapG(){mcq(2,[
+{t:'The phone is ringing. I ______ answer it.',o:["'ll (will)",'am going to'],a:0,w:'💭 I decide now → WILL: I\u2019ll answer it.'},
+{t:'Be careful! You ______ drop those books!',o:['will','are going to'],a:1,w:'👀 I can see the danger → GOING TO'},
+{t:'I think Layla ______ be a famous singer.',o:['will','is going to'],a:0,w:'💭 I think → WILL'},
+{t:'Look at that car! It ______ crash!',o:['will','is going to'],a:1,w:'👀 I can see → GOING TO'},
+{t:'I think it ______ snow tomorrow.',o:['will','is going to'],a:0,w:'💭 I think → WILL'},
+{t:'Watch out! The boy ______ fall off his bike!',o:['will','is going to'],a:1,w:'👀 I can see → GOING TO'},
+{t:'I think you ______ like this game.',o:["'ll (will)",'are going to'],a:0,w:'💭 I think → WILL'},
+{t:'Look at the sky! It ______ rain.',o:['will','is going to'],a:1,w:'👀 I can see → GOING TO'}],'Choose the correct answer')}
+
+/* Sorting */
+function sortG(){
+ const D=[['I think it will be sunny tomorrow.',0],["I think she'll pass the test.",0],['Maybe Ali will be a doctor one day.',0],['I think robots will clean our homes.',0],["Look at those dark clouds! It's going to rain.",1],["Be careful! You're going to drop those books!",1],['Watch out! The glass is going to fall.',1],['Look! The baby is going to cry.',1]];
+ const c=ST[0].c;let sel=null,left=D.length,mis=0;
+ app.innerHTML=`${bar(0,'Sort the sentences')}<h2>Drag (or tap the sentence, then the chest) 🧰</h2><div class=boxes><div class=bx data-t=0 style="--c:#0077b6"><h3>WILL = I THINK 💭</h3></div><div class=bx data-t=1 style="--c:#e76f51"><h3>GOING TO = I CAN SEE 👀</h3></div></div><div class=pile>${sh(D).map(x=>`<div class=chip draggable=true data-t=${x[1]}>${x[0]}</div>`).join('')}</div><div class=msg id=m></div>${foot}`;
+ const put=(b)=>{if(!sel)return;if(sel.dataset.t==b.dataset.t){const d=document.createElement('div');d.className='it';d.textContent=sel.textContent;b.appendChild(d);sel.remove();sel=null;good();$('#m').textContent='✅ Correct!';if(!--left)setTimeout(()=>end(0,Math.max(0,(8-mis)/8),`Mistakes: ${mis}`),700)}else{mis++;bad();b.style.animation='sh .4s';setTimeout(()=>b.style.animation='',400);$('#m').textContent='❌ Think: do you THINK or do you SEE?'}};
+ document.querySelectorAll('.chip').forEach(ch=>{ch.ondragstart=e=>{sel=ch;e.dataTransfer.setData('text','x')};ch.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));sel=ch;ch.classList.add('sel');document.querySelectorAll('.bx').forEach(b=>b.classList.add('hot'));setTimeout(()=>document.querySelectorAll('.bx').forEach(b=>b.classList.remove('hot')),600)}});
+ document.querySelectorAll('.bx').forEach(b=>{b.ondragover=e=>{e.preventDefault();b.classList.add('over')};b.ondragleave=()=>b.classList.remove('over');b.ondrop=e=>{e.preventDefault();b.classList.remove('over');put(b)};b.onclick=()=>put(b)})}
+
+/* Memory */
+function memG(){
+ const P=[['WILL','I THINK 💭'],['GOING TO','I CAN SEE 👀'],['Dark clouds! 🌥️','It\u2019s going to rain.'],['Maybe it\u2019s hot tomorrow','It will be hot.'],['The phone is ringing 📞','I\u2019ll answer it.'],['Books are falling 📚','You\u2019re going to drop them!']];
+ const cards=sh(P.flatMap((p,i)=>[[i,p[0]],[i,p[1]]])),c=ST[3].c;let open=[],moves=0,found=0,lock=false;
+ app.innerHTML=`${bar(3,'Match the pairs')}<h2>Flip two cards and find the matching pairs 🃏</h2><div class=mem style="--c:${c}">${cards.map((x,k)=>`<button class=mc data-i=${x[0]} data-k=${k}><span class=qm>❓</span></button>`).join('')}</div><div class=msg id=m>Moves: 0</div>${foot}`;
+ document.querySelectorAll('.mc').forEach((b,k)=>b.onclick=()=>{if(lock||b.classList.contains('up')||b.classList.contains('done'))return;b.classList.add('up');b.textContent=cards[k][1];snd(500,.08);open.push(b);
+  if(open.length==2){moves++;$('#m').textContent='Moves: '+moves;const[a,d]=open;
+   if(a.dataset.i==d.dataset.i){a.classList.replace('up','done');d.classList.replace('up','done');open=[];good();if(++found==6)setTimeout(()=>end(3,moves<=10?1:moves<=16?.7:.4,`Moves: ${moves}`),700)}
+   else{lock=true;bad();setTimeout(()=>{[a,d].forEach(x=>{x.classList.remove('up');x.innerHTML='<span class=qm>❓</span>'});open=[];lock=false},900)}}})}
+
+/* Speed race */
+function raceG(){
+ const P=[['I think it\u2019s a good idea.',0],['Look! Black clouds!',1],['Maybe he\u2019ll be a pilot.',0],['Watch out! The glass!',1],['I think they\u2019ll win.',0],['Look at that car! It\u2019s very fast!',1],['I think it\u2019s delicious.',0],['The ball is near the goal!',1],['I\u2019m sure you\u2019ll pass.',0],['The baby is crying… look!',1],['Who knows? Perhaps it\u2019ll rain.',0],['That boy is running to the bus!',1],['I think robots will help us.',0],['The tower is leaning! Look!',1]];
+ const c=ST[4].c;let L=sh(P),q=0,pts=0,t=45,over=0;
+ const show=()=>{const x=L[q%L.length];
+  app.innerHTML=`${bar(4,'⭐ '+pts)}<div class=prog style="--c:${c}"><i style="width:${t/45*100}%"></i></div><h2>⏱️ ${t}s — I THINK 💭 or I CAN SEE 👀 ?</h2><div class=card style="--c:${c}"><div class=em>🏴‍☠️</div><div class=q>${x[0]}</div><div class=opts><button class=opt style="--c:#0077b6" data-a=0>WILL 💭</button><button class=opt style="--c:#e76f51" data-a=1>GOING TO 👀</button></div><div class=msg id=m></div></div>${foot}`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(over)return;if(b.dataset.a==x[1]){pts+=10;good()}else{bad()}q++;show()})};
+ show();const iv=setInterval(()=>{if(!$('.prog')){clearInterval(iv);return}t--;if(t<=0){clearInterval(iv);over=1;end(4,pts>=100?1:pts>=60?.7:.4,`Score: ${pts}`)}else{const p=$('.prog i'),h=$('h2');if(p)p.style.width=t/45*100+'%';if(h)h.textContent=`⏱️ ${t}s — I THINK 💭 or I CAN SEE 👀 ?`}},1000)}
+home();
+</script></body></html>
